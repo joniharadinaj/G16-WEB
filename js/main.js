@@ -15,20 +15,30 @@ function formatHour(hour) {
   return `${String(hour % 24).padStart(2, "0")}:00`;
 }
 
+function getTimeOn(date, dayOffset, hour) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + dayOffset, hour);
+}
+
+// Finds the next time when the restaurant opens or closes.
+function getNextChange(now) {
+  for (let offset = 0; offset <= 7; offset += 1) {
+    const { open, close } = openingHours[(now.getDay() + offset) % 7];
+    if (open) {
+      const openTime = getTimeOn(now, offset, open);
+      const closeTime = getTimeOn(now, offset, close);
+      if (now < openTime) return { isOpen: false, openTime, closeTime };
+      if (now < closeTime) return { isOpen: true, openTime, closeTime };
+    }
+  }
+}
+
 function getOpenStatus(now) {
-  const today = openingHours[now.getDay()];
-  const hour = now.getHours();
+  const { isOpen, openTime, closeTime } = getNextChange(now);
+  if (isOpen) return `Open now, until ${formatHour(closeTime.getHours())}`;
 
-  if (today.open && hour >= today.open && hour < today.close) {
-    return `Open now, until ${formatHour(today.close)}`;
-  }
-  if (today.open && hour < today.open) {
-    return `Closed now, opens today at ${formatHour(today.open)}`;
-  }
-
-  const nextDays = [1, 2, 3, 4, 5, 6, 7].map((offset) => openingHours[(now.getDay() + offset) % 7]);
-  const nextOpenDay = nextDays.find((item) => item.open);
-  return `Closed now, opens ${nextOpenDay.day} at ${formatHour(nextOpenDay.open)}`;
+  const isToday = openTime.toDateString() === now.toDateString();
+  const day = isToday ? "today" : openingHours[openTime.getDay()].day;
+  return `Closed now, opens ${day} at ${formatHour(openTime.getHours())}`;
 }
 
 function setupNavigation() {
@@ -37,9 +47,13 @@ function setupNavigation() {
 
   function setOpen(isOpen) {
     nav.classList.toggle("is-open", isOpen);
+    // The keyboard focus must not go to the page behind the navigation.
+    document.querySelectorAll("main, footer").forEach((element) => {
+      element.inert = isOpen;
+    });
+    document.body.style.overflow = isOpen ? "hidden" : "";
     toggle.setAttribute("aria-expanded", isOpen);
     toggle.textContent = isOpen ? "Close" : "Menu";
-    updateHeader();
   }
 
   toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
@@ -53,8 +67,7 @@ function setupNavigation() {
 }
 
 function updateHeader() {
-  const isMenuOpen = document.querySelector(".site-nav").classList.contains("is-open");
-  document.querySelector(".site-header").classList.toggle("is-solid", isMenuOpen || window.scrollY > 40);
+  document.querySelector(".site-header").classList.toggle("is-solid", window.scrollY > 40);
 }
 
 function setupFooter() {
