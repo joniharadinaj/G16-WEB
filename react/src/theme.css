@@ -1,0 +1,92 @@
+/* Changes the Bootstrap theme to the colors and fonts of the main project */
+
+:root {
+  --ink: #17100f;
+  --wine: #5b1626;
+  --gold: #d8b46a;
+  --cream: #f5eee3;
+
+  --bs-body-bg: var(--cream);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: "Jost", Arial, sans-serif;
+  --bs-border-radius: 0;
+}
+
+h1,
+h2,
+h3,
+.h2,
+.navbar-brand {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-weight: 400;
+}
+
+.btn {
+  --bs-btn-border-radius: 0;
+}
+
+.btn-primary,
+.btn-outline-primary {
+  --bs-btn-color: var(--wine);
+  --bs-btn-border-color: var(--wine);
+  --bs-btn-hover-bg: var(--wine);
+  --bs-btn-hover-border-color: var(--wine);
+  --bs-btn-active-bg: var(--wine);
+  --bs-btn-active-border-color: var(--wine);
+  --bs-btn-focus-shadow-rgb: 91, 22, 38;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--cream);
+  --bs-btn-bg: var(--wine);
+}
+
+.nav-pills {
+  --bs-nav-link-color: var(--ink);
+  --bs-nav-link-hover-color: var(--wine);
+  --bs-nav-pills-link-active-bg: var(--wine);
+  --bs-nav-pills-border-radius: 99px;
+}
+
+.card {
+  --bs-card-bg: transparent;
+  --bs-card-border-width: 0;
+  --bs-card-spacer-x: 0;
+}
+
+.card-img-top {
+  height: auto;
+}
+
+.site-navbar,
+.site-footer,
+.selection-bar {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+.page-hero {
+  min-height: 400px;
+  background: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 75%)), url("/photos/steak.webp") center / cover;
+  color: var(--cream);
+}
+
+.wines {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+.wines .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--cream);
+}
+
+.wines thead th,
+.selection-bar strong {
+  color: var(--gold);
+  font-weight: 500;
+}
