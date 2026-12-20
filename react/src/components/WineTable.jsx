@@ -5,8 +5,8 @@ export default function WineTable() {
   return (
     <section className="wines py-5">
       <Container className="py-4">
-        <h2 className="display-5 mb-4">Wine by the glass</h2>
-        <Table responsive data-bs-theme="dark">
+        <h2 className="display-4 ember-text mb-4">Wine by the glass</h2>
+        <Table responsive>
           <thead>
             <tr>
               <th scope="col">Wine</th>

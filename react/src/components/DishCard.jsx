@@ -13,13 +13,13 @@ export default function DishCard({ item, isSelected, onToggle }) {
         </div>
         <Card.Text>{description}</Card.Text>
         {vegetarian && category !== "Cocktails" && (
-          <Badge bg="success" className="mb-3">
+          <Badge bg="success" className="mb-3 fw-normal">
             Vegetarian
           </Badge>
         )}
         <Button
           className="mt-auto"
-          variant={isSelected ? "primary" : "outline-primary"}
+          variant={isSelected ? "light" : "outline-light"}
           aria-pressed={isSelected}
           aria-label={`Select ${name}`}
           onClick={() => onToggle(name)}

@@ -1,68 +1,46 @@
 /* Changes the Bootstrap theme to the colors and fonts of the main project */
 
-:root {
-  --ink: #17100f;
-  --wine: #5b1626;
-  --gold: #d8b46a;
-  --cream: #f5eee3;
+:root,
+[data-bs-theme="dark"] {
+  --night: #0b0706;
+  --panel: #150d0a;
+  --cream: #fbf4ea;
+  --muted: #b8a79c;
+  --amber: #f2a24a;
+  --line: rgb(251 244 234 / 16%);
+  --ember: linear-gradient(100deg, #ffe6ae, #f08a2c 45%, #b5330f);
+  --display: "Italiana", Georgia, serif;
 
-  --bs-body-bg: var(--cream);
-  --bs-body-color: var(--ink);
-  --bs-body-font-family: "Jost", Arial, sans-serif;
+  --bs-body-bg: var(--night);
+  --bs-body-color: var(--cream);
+  --bs-body-font-family: "Figtree", Arial, sans-serif;
   --bs-border-radius: 0;
+  --bs-border-color: var(--line);
 }
 
 h1,
 h2,
 h3,
-.h2,
-.navbar-brand {
-  font-family: "Bodoni Moda", Georgia, serif;
+.navbar-brand,
+.wordmark,
+.categories span {
+  font-family: var(--display);
   font-weight: 400;
+}
+
+.ember-text {
+  background: var(--ember);
+  background-clip: text;
+  color: transparent;
 }
 
 .btn {
   --bs-btn-border-radius: 0;
 }
 
-.btn-primary,
-.btn-outline-primary {
-  --bs-btn-color: var(--wine);
-  --bs-btn-border-color: var(--wine);
-  --bs-btn-hover-bg: var(--wine);
-  --bs-btn-hover-border-color: var(--wine);
-  --bs-btn-active-bg: var(--wine);
-  --bs-btn-active-border-color: var(--wine);
-  --bs-btn-focus-shadow-rgb: 91, 22, 38;
-}
-
-.btn-primary {
-  --bs-btn-color: var(--cream);
-  --bs-btn-bg: var(--wine);
-}
-
-.nav-pills {
-  --bs-nav-link-color: var(--ink);
-  --bs-nav-link-hover-color: var(--wine);
-  --bs-nav-pills-link-active-bg: var(--wine);
-  --bs-nav-pills-border-radius: 99px;
-}
-
-.card {
-  --bs-card-bg: transparent;
-  --bs-card-border-width: 0;
-  --bs-card-spacer-x: 0;
-}
-
-.card-img-top {
-  height: auto;
-}
-
-.site-navbar,
-.site-footer,
-.selection-bar {
-  background: var(--ink);
-  color: var(--cream);
+.site-navbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--night);
 }
 
 .navbar-brand {
@@ -70,14 +48,49 @@ h3,
 }
 
 .page-hero {
-  min-height: 400px;
-  background: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 75%)), url("/photos/steak.webp") center / cover;
-  color: var(--cream);
+  min-height: 480px;
+  background: linear-gradient(rgb(30 10 2 / 70%), rgb(60 22 4 / 35%) 45%, var(--night)),
+    url("/photos/steak.webp") center / cover;
+}
+
+.categories {
+  --bs-nav-link-color: var(--muted);
+  --bs-nav-link-hover-color: var(--cream);
+  --bs-nav-link-font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.categories .active span {
+  background: var(--ember);
+  background-clip: text;
+  color: transparent;
+}
+
+.categories sup {
+  margin-left: 0.25rem;
+  font-size: 1rem;
+  color: var(--amber);
+}
+
+.search {
+  max-width: 420px;
+}
+
+.card {
+  --bs-card-bg: transparent;
+  --bs-card-border-color: var(--line);
+  transition: border-color 0.4s;
+}
+
+.card:hover {
+  border-color: var(--amber);
+}
+
+.card-img-top {
+  height: auto;
 }
 
 .wines {
-  background: var(--wine);
-  color: var(--cream);
+  background: radial-gradient(circle at 15% 50%, rgb(150 60 12 / 45%), transparent 55%);
 }
 
 .wines .table {
@@ -87,6 +100,18 @@ h3,
 
 .wines thead th,
 .selection-bar strong {
-  color: var(--gold);
+  color: var(--amber);
   font-weight: 500;
+}
+
+.selection-bar {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.wordmark {
+  font-size: 13vw;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
 }
