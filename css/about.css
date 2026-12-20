@@ -1,0 +1,98 @@
+.about-hero {
+  background-image: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 75%)), url("../images/photos/flames.webp");
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.about-story p {
+  max-width: 520px;
+  margin-top: 1.5rem;
+}
+
+.about-story img {
+  width: 100%;
+}
+
+.values {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.values-grid article {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gold);
+}
+
+.values-grid h3 {
+  margin-bottom: 0.75rem;
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+}
+
+.faq-layout h2 {
+  margin-bottom: 1rem;
+}
+
+.faq h3 {
+  border-top: 1px solid var(--line);
+}
+
+.faq button {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding-block: 1.25rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  transition: color 0.25s;
+}
+
+.faq button:hover {
+  color: var(--wine);
+}
+
+.faq button::after {
+  content: "+";
+  transition: transform 0.3s;
+}
+
+.faq button[aria-expanded="true"]::after {
+  transform: rotate(45deg);
+}
+
+.faq p {
+  max-width: 560px;
+  padding-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+/* The script opens the answers. Without JavaScript they stay visible. */
+.js .faq p {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .about-story,
+  .values-grid,
+  .faq-layout {
+    grid-template-columns: 1fr;
+  }
+}
