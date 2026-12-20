@@ -1,0 +1,184 @@
+.menu-hero {
+  background-image: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 75%)), url("../images/photos/steak.webp");
+}
+
+.menu-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.search {
+  width: min(320px, 100%);
+}
+
+.search input {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--muted);
+  background: var(--paper);
+}
+
+.result-count {
+  margin-block: 1.5rem;
+  color: var(--muted);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  animation: card-in 0.5s both;
+}
+
+.menu-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.menu-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.menu-card p {
+  margin-block: 0.35rem 1rem;
+  color: var(--muted);
+}
+
+.menu-card .vegetarian {
+  color: var(--success);
+}
+
+.select-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--wine);
+  background: transparent;
+  color: var(--wine);
+  transition: background 0.25s, color 0.25s;
+}
+
+.select-btn:hover,
+.select-btn[aria-pressed="true"] {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+/* Wine list */
+
+.wines {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+.wines-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+}
+
+.wines-layout h2 {
+  margin-bottom: 1rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.wines table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.wines th,
+.wines td {
+  padding: 1rem;
+}
+
+.wines thead th {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.wines tbody th {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.wines tbody tr:nth-child(odd) {
+  background: rgb(0 0 0 / 22%);
+}
+
+/* Bar with the selected items */
+
+.selection {
+  position: sticky;
+  bottom: 0;
+  z-index: 8;
+  padding-block: 1rem;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.selection-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.selection p {
+  flex: 1 1 300px;
+}
+
+.selection strong {
+  margin-right: 0.5rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.selection .btn {
+  padding: 0.5rem 1.25rem;
+}
+
+/* The selection bar uses the bottom of the screen on this page */
+.back-to-top {
+  bottom: 6rem;
+}
+
+@media (max-width: 860px) {
+  .wines-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #selection-names {
+    display: none;
+  }
+
+  .back-to-top {
+    bottom: 9rem;
+  }
+}
