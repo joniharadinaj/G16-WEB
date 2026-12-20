@@ -28,7 +28,7 @@ You need Node.js 20.19 or 22.12, or a later version.
 
 | Page | File | Main functions |
 | --- | --- | --- |
-| Home | `index.html` | Background videos, signature dishes, scroll animation |
+| Home | `index.html` | Background videos, live countdown to the opening hours, plate of the day |
 | Menu | `menu.html` | Category filter, search, selection with a total price |
 | Reservation | `reservation.html` | Form validation, free times for each date, opening hours |
 | Gallery | `gallery.html` | Photo filter, photo viewer with keyboard control |
@@ -54,7 +54,7 @@ react/     The React project
 | Grid, Flexbox, responsive design | All CSS files |
 | Transitions, transforms, keyframes | `css/style.css`, `css/menu.css` |
 | `:nth-child` | `css/gallery.css`, `css/home.css`, `css/menu.css` |
-| Form validation, dates, strings, `setTimeout` | `js/reservation.js` |
+| Form validation, dates, strings, `setTimeout` | `js/reservation.js`, `js/home.js` |
 | `map`, `filter`, `reduce` | `js/menu.js` |
 | jQuery | `js/gallery.js`, `js/about.js`, `js/main.js` |
 | React components, props, state | `react/src` |
@@ -71,5 +71,6 @@ The reservation form does not send data. The project has no server, so a timer s
 ## Credits
 
 - Photos: [Unsplash](https://unsplash.com), Unsplash License
-- Videos: [red wine](https://mixkit.co/free-stock-video/a-mesmerizing-stream-of-red-wine-falling-into-a-elegant-52407/) and [cocktail](https://mixkit.co/free-stock-video/cocktail-at-a-bar-freshly-served-43964/) from Mixkit, Mixkit Stock Video Free License
-- Fonts: Bodoni Moda and Jost from Google Fonts
+- Videos: [red wine](https://mixkit.co/free-stock-video/a-mesmerizing-stream-of-red-wine-falling-into-a-elegant-52407/) and [bartender](https://mixkit.co/free-stock-video/barmaid-preparing-a-cocktail-in-the-bar-4295/) from Mixkit, Mixkit Stock Video Free License
+- Design inspiration: [The Nocturne](https://dribbble.com/shots/27077122-Restaurant-Website-Design-The-Nocturne) by Phenomenon Studio
+- Fonts: Italiana and Figtree from Google Fonts
