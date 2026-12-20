@@ -1,35 +1,65 @@
 .menu-hero {
-  background-image: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 75%)), url("../images/photos/steak.webp");
+  background-image: var(--tint), url("../images/photos/steak.webp");
 }
 
-.menu-tools {
+/* Categories: large text with the number of items */
+
+.categories {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+}
+
+.categories button {
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.2;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.categories button:hover,
+.categories button[aria-pressed="true"] {
+  color: var(--cream);
+}
+
+.categories button[aria-pressed="true"] span {
+  background: var(--ember);
+  background-clip: text;
+  color: transparent;
+}
+
+.categories sup {
+  margin-left: 0.25rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--amber);
 }
 
 .search {
-  width: min(320px, 100%);
+  width: min(420px, 100%);
+  margin: 3rem auto 0;
 }
 
 .search input {
   width: 100%;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--muted);
-  background: var(--paper);
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  background: transparent;
 }
 
 .result-count {
-  margin-block: 1.5rem;
+  margin-block: 1.5rem 2.5rem;
   color: var(--muted);
+  text-align: center;
 }
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 2.5rem 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 1rem;
 }
 
 @keyframes card-in {
@@ -42,13 +72,27 @@
 .menu-card {
   display: flex;
   flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
   animation: card-in 0.5s both;
+  transition: border-color 0.4s, background 0.4s;
+}
+
+.menu-card:hover {
+  border-color: var(--amber);
+  background: var(--panel);
 }
 
 .menu-card img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  filter: brightness(0.8);
+  transition: filter 0.4s;
+}
+
+.menu-card:hover img {
+  filter: none;
 }
 
 .menu-card-title {
@@ -71,24 +115,12 @@
 .select-btn {
   align-self: flex-start;
   margin-top: auto;
-  padding: 0.45rem 1.1rem;
-  border: 1px solid var(--wine);
-  background: transparent;
-  color: var(--wine);
-  transition: background 0.25s, color 0.25s;
-}
-
-.select-btn:hover,
-.select-btn[aria-pressed="true"] {
-  background: var(--wine);
-  color: var(--cream);
 }
 
 /* Wine list */
 
 .wines {
-  background: var(--wine);
-  color: var(--cream);
+  background: radial-gradient(circle at 15% 50%, rgb(150 60 12 / 45%), transparent 55%);
 }
 
 .wines-layout {
@@ -118,18 +150,18 @@
 }
 
 .wines thead th {
-  color: var(--gold);
+  color: var(--amber);
   font-weight: 400;
 }
 
 .wines tbody th {
-  font-family: var(--serif);
-  font-size: 1.25rem;
+  font-family: var(--display);
+  font-size: 1.5rem;
   font-weight: 400;
 }
 
 .wines tbody tr:nth-child(odd) {
-  background: rgb(0 0 0 / 22%);
+  background: rgb(251 244 234 / 6%);
 }
 
 /* Bar with the selected items */
@@ -139,8 +171,8 @@
   bottom: 0;
   z-index: 8;
   padding-block: 1rem;
-  background: var(--ink);
-  color: var(--cream);
+  border-top: 1px solid var(--line);
+  background: var(--panel);
 }
 
 .selection-inner {
@@ -156,12 +188,8 @@
 
 .selection strong {
   margin-right: 0.5rem;
-  color: var(--gold);
+  color: var(--amber);
   font-weight: 500;
-}
-
-.selection .btn {
-  padding: 0.5rem 1.25rem;
 }
 
 /* The selection bar uses the bottom of the screen on this page */
