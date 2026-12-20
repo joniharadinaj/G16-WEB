@@ -1,5 +1,5 @@
 .about-hero {
-  background-image: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 75%)), url("../images/photos/flames.webp");
+  background-image: var(--tint), url("../images/photos/flames.webp");
 }
 
 .about-story {
@@ -12,6 +12,7 @@
 .about-story p {
   max-width: 520px;
   margin-top: 1.5rem;
+  color: var(--muted);
 }
 
 .about-story img {
@@ -19,20 +20,33 @@
 }
 
 .values {
-  background: var(--wine);
-  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.values .orb {
+  position: absolute;
+  top: 5rem;
+  right: 10%;
+}
+
+.values .container {
+  position: relative;
 }
 
 .values-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-  margin-top: 3rem;
+  gap: 1rem;
+  margin-top: 5rem;
 }
 
 .values-grid article {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--gold);
+  min-height: 260px;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: rgb(18 10 7 / 70%);
+  backdrop-filter: blur(14px);
 }
 
 .values-grid h3 {
@@ -59,14 +73,12 @@
   gap: 1rem;
   width: 100%;
   padding-block: 1.25rem;
-  border: 0;
-  background: transparent;
   text-align: left;
   transition: color 0.25s;
 }
 
 .faq button:hover {
-  color: var(--wine);
+  color: var(--amber);
 }
 
 .faq button::after {
@@ -94,5 +106,9 @@
   .values-grid,
   .faq-layout {
     grid-template-columns: 1fr;
+  }
+
+  .values-grid article {
+    min-height: 0;
   }
 }
