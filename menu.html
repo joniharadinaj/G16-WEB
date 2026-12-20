@@ -8,7 +8,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&amp;family=Jost:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&amp;family=Italiana&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/menu.css">
   <script>document.documentElement.classList.add("js");</script>
@@ -18,18 +18,19 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html">Maison Bordeaux</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="menu.html" aria-current="page">Menu</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a class="btn" href="reservation.html">Reservation</a></li>
-        </ul>
-      </nav>
+      <a class="logo" href="index.html">Maison Bordeaux</a>
+      <a class="reserve-link" href="reservation.html">Reserve</a>
     </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" aria-current="page">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="main">
@@ -42,12 +43,10 @@
 
     <section class="section container">
       <h2 class="visually-hidden">Dishes and cocktails</h2>
-      <div class="menu-tools">
-        <div class="filters" role="group" aria-label="Filter by category"></div>
-        <div class="search">
-          <label for="search">Search the menu</label>
-          <input id="search" type="search" placeholder="For example: salmon">
-        </div>
+      <div class="categories" role="group" aria-label="Filter by category"></div>
+      <div class="search">
+        <label for="search">Search the menu</label>
+        <input id="search" type="search" placeholder="For example: salmon">
       </div>
       <p id="result-count" class="result-count" role="status"></p>
       <div id="menu-grid" class="menu-grid"></div>
@@ -56,7 +55,7 @@
     <section class="section wines">
       <div class="container wines-layout">
         <div>
-          <h2>Wine by the glass</h2>
+          <h2 class="ember-text">Wine by the glass</h2>
           <p>We keep four bottles open every night. Ask the bar for the full cellar list.</p>
         </div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Wine list">
@@ -83,37 +82,20 @@
     <aside id="selection" class="selection" aria-label="Your selection" hidden>
       <div class="container selection-inner">
         <p role="status"><strong id="selection-total"></strong> <span id="selection-names"></span></p>
-        <button id="clear-selection" class="btn btn-outline" type="button">Clear</button>
+        <button id="clear-selection" class="small-btn" type="button">Clear</button>
         <a class="btn" href="reservation.html">Reserve a table</a>
       </div>
     </aside>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="logo" href="index.html">Maison Bordeaux</a>
-          <p>Bar and eatery</p>
-          <p id="open-status"></p>
-        </div>
-        <div>
-          <h2>Visit</h2>
-          <address>
-            12 Example Street<br>
-            10000 Prishtina
-          </address>
-        </div>
-        <div>
-          <h2>Contact</h2>
-          <ul>
-            <li><a href="tel:+38344000000">+383 44 000 000</a></li>
-            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer-bottom">© <span id="year">2026</span> Maison Bordeaux. A student project by Group 16, University of Prishtina.</p>
+    <div class="container footer-info">
+      <p id="open-status"></p>
+      <address>12 Example Street, Prishtina</address>
+      <p><a href="tel:+38344000000">+383 44 000 000</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
     </div>
+    <p class="wordmark ember-text" aria-hidden="true">Maison Bordeaux</p>
+    <p class="container footer-bottom">© <span id="year">2026</span> Maison Bordeaux. A student project by Group 16, University of Prishtina.</p>
   </footer>
 
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button>

@@ -28,7 +28,7 @@ let activeCategory = categoryFromUrl || "All";
 let searchText = "";
 let selectedNames = [];
 
-const filters = document.querySelector(".filters");
+const filters = document.querySelector(".categories");
 const searchInput = document.querySelector("#search");
 const grid = document.querySelector("#menu-grid");
 const resultCount = document.querySelector("#result-count");
@@ -51,14 +51,21 @@ function createCard(item) {
       <img src="images/menu/${item.image}.webp" alt="${item.name}" width="800" height="600" loading="lazy">
       <div class="menu-card-title"><h3>${item.name}</h3><span>€${item.price}</span></div>
       <p>${item.description}${showVegetarian ? ' <span class="vegetarian">Vegetarian</span>' : ""}</p>
-      <button class="select-btn" type="button" data-name="${item.name}" aria-pressed="${isSelected}"
+      <button class="select-btn small-btn" type="button" data-name="${item.name}" aria-pressed="${isSelected}"
         aria-label="Select ${item.name}">${isSelected ? "Selected" : "Select"}</button>
     </article>`;
 }
 
+function countItems(category) {
+  return category === "All" ? menuItems.length : menuItems.filter((item) => item.category === category).length;
+}
+
 function renderFilters() {
   filters.innerHTML = categories
-    .map((category) => `<button class="filter-btn" type="button" aria-pressed="${category === activeCategory}">${category}</button>`)
+    .map((category) => `
+      <button type="button" data-category="${category}" aria-pressed="${category === activeCategory}">
+        <span>${category}</span><sup>${countItems(category)}</sup>
+      </button>`)
     .join("");
 }
 
@@ -96,7 +103,7 @@ filters.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
 
-  activeCategory = button.textContent;
+  activeCategory = button.dataset.category;
   filters.querySelectorAll("button").forEach((item) => {
     item.setAttribute("aria-pressed", item === button);
   });
