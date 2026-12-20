@@ -1,0 +1,159 @@
+.reservation-hero {
+  background-image: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 75%)), url("../images/photos/dining-room.webp");
+}
+
+.reservation-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.reservation-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+}
+
+.reservation-form h2,
+.form-note,
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-note {
+  color: var(--muted);
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  background: var(--paper);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field :is(input, select, textarea):hover {
+  border-color: var(--ink);
+}
+
+.field :is(input, select, textarea):focus {
+  border-color: var(--wine);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(91 22 38 / 30%);
+}
+
+.field select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error,
+.field-hint {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+}
+
+/* Keeps the space, so the submit button does not move when an error goes away */
+.field-error {
+  min-height: 1.65em;
+}
+
+.field-error,
+.form-message {
+  color: var(--error);
+}
+
+.field-hint {
+  color: var(--muted);
+}
+
+.form-message {
+  margin-top: 1rem;
+}
+
+#submit-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.confirmation {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--success);
+  background: var(--paper);
+  outline: none;
+}
+
+.confirmation h2 {
+  color: var(--success);
+}
+
+.confirmation p {
+  margin-block: 1rem 2rem;
+}
+
+/* Opening hours */
+
+.hours {
+  padding: 2rem;
+  background: var(--wine);
+  color: var(--cream);
+}
+
+.hours h2 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+
+.hours table {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.hours th,
+.hours td {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid rgb(245 238 227 / 25%);
+  font-weight: 400;
+}
+
+.hours td,
+.hours th:nth-child(2) {
+  text-align: right;
+}
+
+.hours .is-today {
+  color: var(--gold);
+}
+
+@media (max-width: 860px) {
+  .reservation-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .reservation-form {
+    grid-template-columns: 1fr;
+  }
+}
