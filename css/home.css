@@ -1,0 +1,243 @@
+/* Hero: the video has a black background, so it blends into the section */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(100vh, 900px);
+  overflow: hidden;
+  background: var(--black);
+  color: var(--cream);
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 65%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: relative;
+  padding-block: calc(var(--header-height) + 2rem) 5rem;
+}
+
+.hero-content p {
+  max-width: 430px;
+  margin-block: 1.5rem 2.25rem;
+  font-size: 1.25rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.video-toggle {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid #8a7a70;
+  background: rgb(0 0 0 / 60%);
+  color: var(--cream);
+  font-size: 0.95rem;
+}
+
+.video-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Story */
+
+.story {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.story img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.story p {
+  max-width: 500px;
+  margin-block: 1.5rem;
+}
+
+/* Signature dishes */
+
+.dishes {
+  background: var(--paper);
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.dish:nth-child(2) {
+  margin-top: 3rem;
+}
+
+.dish:nth-child(3) {
+  margin-top: 6rem;
+}
+
+.dish-image {
+  overflow: hidden;
+}
+
+.dish-image img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.7s;
+}
+
+.dish:hover img {
+  transform: scale(1.05);
+}
+
+.dish-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-block: 1rem 0.25rem;
+}
+
+.dish p {
+  color: var(--muted);
+}
+
+.dishes .text-link {
+  display: inline-block;
+  margin-top: 3rem;
+}
+
+/* Bar */
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.bar-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(75deg, rgb(0 0 0 / 85%) 20%, transparent 75%);
+}
+
+.bar .container {
+  position: relative;
+  z-index: 1;
+  padding-block: 4rem;
+}
+
+.bar p {
+  max-width: 440px;
+  margin-block: 1.25rem 2rem;
+}
+
+/* Evening timeline */
+
+.evening {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+.evening-list {
+  margin-top: 3rem;
+}
+
+.evening-list li {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid rgb(245 238 227 / 30%);
+}
+
+.evening-list time {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* Reservation call to action */
+
+.cta {
+  background: linear-gradient(rgb(0 0 0 / 65%), rgb(0 0 0 / 65%)),
+    url("../images/photos/bar-shelves.webp") center / cover;
+  color: var(--cream);
+  text-align: center;
+}
+
+.cta p {
+  margin-block: 1rem 2rem;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    align-items: flex-end;
+  }
+
+  .hero-video {
+    width: 100%;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 15%, rgb(0 0 0 / 85%) 65%);
+  }
+
+  .hero-content,
+  .video-toggle {
+    z-index: 1;
+  }
+
+  .story,
+  .dish-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dish:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .dish-image img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .evening-list li {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
