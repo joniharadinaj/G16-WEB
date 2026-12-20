@@ -5,7 +5,7 @@ const links = ["Home", "Menu", "Gallery", "About", "Reservation"];
 // This project has only the menu page, so the other links have no destination.
 export default function SiteNavbar() {
   return (
-    <Navbar expand="md" data-bs-theme="dark" className="site-navbar" sticky="top">
+    <Navbar expand="md" className="site-navbar" sticky="top">
       <Container>
         <Navbar.Brand href="#">Maison Bordeaux</Navbar.Brand>
         <Navbar.Toggle aria-controls="main-nav" />

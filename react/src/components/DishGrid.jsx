@@ -3,7 +3,7 @@ import DishCard from "./DishCard.jsx";
 
 export default function DishGrid({ items, selectedNames, onToggle }) {
   if (items.length === 0) {
-    return <Alert variant="light">Nothing matches your search. Try another word or category.</Alert>;
+    return <Alert variant="dark">Nothing matches your search. Try another word or category.</Alert>;
   }
 
   return (
