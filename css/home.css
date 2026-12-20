@@ -1,243 +1,342 @@
-/* Hero: the video has a black background, so it blends into the section */
+/* Hero */
 
 .hero {
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: min(100vh, 900px);
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  min-height: 640px;
+  max-height: 1000px;
   overflow: hidden;
-  background: var(--black);
-  color: var(--cream);
+  text-align: center;
 }
 
 .hero-video {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 65%;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: sepia(0.35) saturate(1.5) brightness(0.8);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tint);
 }
 
 .hero-content {
   position: relative;
-  padding-block: calc(var(--header-height) + 2rem) 5rem;
+  z-index: 1;
 }
 
-.hero-content p {
-  max-width: 430px;
-  margin-block: 1.5rem 2.25rem;
-  font-size: 1.25rem;
+.hero-content .btn {
+  margin-top: 2rem;
 }
 
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.video-toggle {
+.hero-bar {
   position: absolute;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  padding: 0.4rem 1rem;
-  border: 1px solid #8a7a70;
-  background: rgb(0 0 0 / 60%);
-  color: var(--cream);
-  font-size: 0.95rem;
-}
-
-.video-toggle:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-/* Story */
-
-.story {
+  inset: auto 0 1.75rem;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 5fr 6fr;
-  align-items: center;
-  gap: clamp(2rem, 7vw, 6rem);
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
 }
 
-.story img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+.hero-bar .small-btn {
+  justify-self: end;
 }
 
-.story p {
-  max-width: 500px;
-  margin-block: 1.5rem;
-}
+/* Live clock */
 
-/* Signature dishes */
-
-.dishes {
-  background: var(--paper);
-}
-
-.dish-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-.dish:nth-child(2) {
-  margin-top: 3rem;
-}
-
-.dish:nth-child(3) {
-  margin-top: 6rem;
-}
-
-.dish-image {
-  overflow: hidden;
-}
-
-.dish-image img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  transition: transform 0.7s;
-}
-
-.dish:hover img {
-  transform: scale(1.05);
-}
-
-.dish-title {
+.clock-card {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin-block: 1rem 0.25rem;
+  justify-self: start;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  background: rgb(11 7 6 / 45%);
+  text-align: left;
 }
 
-.dish p {
+#countdown {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock {
+  width: 92px;
+}
+
+.clock line {
+  stroke: var(--cream);
+  stroke-linecap: round;
+  transform-origin: 50px 50px;
+}
+
+.clock circle {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 4;
+  stroke-linecap: round;
+  /* 12 dots around the circle */
+  stroke-dasharray: 0 1;
+}
+
+/* Introduction */
+
+.intro {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.intro .orb {
+  justify-self: center;
+}
+
+.intro-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
   color: var(--muted);
 }
 
-.dishes .text-link {
-  display: inline-block;
-  margin-top: 3rem;
+/* Evening steps on a photo */
+
+.evening {
+  background: radial-gradient(circle, rgb(11 7 6 / 25%), var(--night) 72%),
+    url("../images/photos/flames.webp") center / cover;
 }
 
-/* Bar */
+.evening-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 4rem;
+  counter-reset: step;
+}
+
+.evening-list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: rgb(18 10 7 / 62%);
+  backdrop-filter: blur(10px);
+  counter-increment: step;
+}
+
+.evening-list li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.5rem;
+  right: 1.25rem;
+  font-family: var(--display);
+  font-size: 5rem;
+  line-height: 1;
+  color: rgb(251 244 234 / 22%);
+}
+
+.evening-list li:nth-child(even) {
+  top: 5rem;
+}
+
+.evening-list time {
+  color: var(--amber);
+}
+
+/* Bar: the wine video has a black background, so it blends into the section */
 
 .bar {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  min-height: 640px;
+  align-items: center;
+  min-height: 760px;
+  margin-top: 5rem;
   overflow: hidden;
-  background: var(--ink);
-  color: var(--cream);
+  background: #000;
 }
 
 .bar-video {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 0 0 auto;
+  width: 62%;
   height: 100%;
   object-fit: cover;
 }
 
-.bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(75deg, rgb(0 0 0 / 85%) 20%, transparent 75%);
-}
-
 .bar .container {
   position: relative;
-  z-index: 1;
-  padding-block: 4rem;
 }
 
-.bar p {
-  max-width: 440px;
-  margin-block: 1.25rem 2rem;
+.bar ul {
+  margin-block: 2.5rem;
 }
 
-/* Evening timeline */
-
-.evening {
-  background: var(--wine);
-  color: var(--cream);
+.bar li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.45rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
 }
 
-.evening-list {
-  margin-top: 3rem;
+.bar li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--amber);
+  border-radius: 50%;
 }
 
-.evening-list li {
+/* Dishes: the photo lights up when the user points at the card */
+
+.dishes-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.dishes-title h2 span {
+  display: block;
+  padding-left: 1.2em;
+}
+
+.dishes-title p {
+  max-width: 320px;
+  color: var(--muted);
+}
+
+.dish-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr;
-  align-items: baseline;
-  gap: 1.5rem;
-  padding-block: 1.75rem;
-  border-top: 1px solid rgb(245 238 227 / 30%);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-block: 4rem 3rem;
 }
 
-.evening-list time {
-  font-family: var(--serif);
-  font-size: 2.5rem;
-  line-height: 1;
-  color: var(--gold);
+.dish {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 400px;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.5s, background 0.5s;
+}
+
+.dish img {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-block: 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0.35;
+  transform: scale(0.82) rotate(-12deg);
+  transition: opacity 0.6s, transform 0.8s;
+}
+
+.dish:hover,
+.dish:focus-visible {
+  border-color: var(--amber);
+  background: var(--panel);
+}
+
+.dish:hover img,
+.dish:focus-visible img {
+  opacity: 1;
+  transform: none;
+}
+
+.dish-note {
+  min-height: 1.65em;
+  color: var(--amber);
+}
+
+.dish-day {
+  background: repeating-linear-gradient(90deg, rgb(200 84 18 / 45%) 0 3px, rgb(50 16 4 / 60%) 12px 24px);
 }
 
 /* Reservation call to action */
 
 .cta {
-  background: linear-gradient(rgb(0 0 0 / 65%), rgb(0 0 0 / 65%)),
+  background: radial-gradient(circle, rgb(40 14 3 / 55%), var(--night) 75%),
     url("../images/photos/bar-shelves.webp") center / cover;
-  color: var(--cream);
   text-align: center;
 }
 
 .cta p {
-  margin-block: 1rem 2rem;
+  margin-block: 1.25rem 2rem;
 }
 
-@media (max-width: 860px) {
-  .hero {
-    align-items: flex-end;
+/* Touch screens have no hover, so the photos are always bright */
+@media (hover: none) {
+  .dish img {
+    opacity: 1;
+    transform: none;
   }
+}
 
-  .hero-video {
-    width: 100%;
-  }
-
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(transparent 15%, rgb(0 0 0 / 85%) 65%);
-  }
-
-  .hero-content,
-  .video-toggle {
-    z-index: 1;
-  }
-
-  .story,
+@media (max-width: 1000px) {
+  .evening-list,
   .dish-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .hero-bar address,
+  .clock {
+    display: none;
+  }
+
+  .intro,
+  .intro-text,
+  .evening-list {
     grid-template-columns: 1fr;
-  }
-
-  .dish:nth-child(n) {
-    margin-top: 0;
-  }
-
-  .dish-image img {
-    aspect-ratio: 4 / 3;
   }
 
   .evening-list li {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+    min-height: 200px;
+  }
+
+  .evening-list li:nth-child(even) {
+    top: 0;
+  }
+
+  .bar {
+    align-items: flex-end;
+    padding-block: 450px 4rem;
+  }
+
+  .bar-video {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 420px;
+  }
+
+  .dish {
+    min-height: 0;
+    padding: 0.75rem;
   }
 }
