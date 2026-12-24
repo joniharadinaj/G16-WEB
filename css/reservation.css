@@ -184,6 +184,24 @@
   font-weight: 500;
 }
 
+.my-reservations td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.cancel-button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--error);
+  background: none;
+  color: var(--error);
+}
+
+.cancel-button:hover {
+  background: var(--error);
+  color: var(--night);
+}
+
 @media (max-width: 860px) {
   .reservation-layout {
     grid-template-columns: 1fr;
@@ -202,5 +220,9 @@
   .my-reservations th,
   .my-reservations td {
     padding-right: 0.5rem;
+  }
+
+  .cancel-button {
+    padding-inline: 0.5rem;
   }
 }
