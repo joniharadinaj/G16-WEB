@@ -3,125 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maison Bordeaux</title>
-  <!-- Google Font -->
+  <title>Maison Bordeaux | Bar and Eatery in Prishtina</title>
+  <meta name="description" content="Maison Bordeaux is a bar and eatery in Prishtina with a seasonal kitchen, classic cocktails, and wine by the glass.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&display=swap" rel="stylesheet">
-  <!-- Shared styles first, then home-only styles -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&amp;family=Italiana&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the content</a>
 
-  <!-- Header with logo, menu button (phones) and navigation -->
   <header class="site-header">
-    <a href="index.html" class="logo">MAISON BORDEAUX</a>
-    <button id="menu-btn" class="menu-btn" aria-label="Menu">☰</button>
-    <nav id="nav">
-      <a href="index.html" class="active">HOME</a>
-      <a href="menu.html">MENU</a>
-      <a href="reservation.html">RESERVATION</a>
-      <a href="gallery.html">GALLERY</a>
-      <a href="about.html">ABOUT</a>
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="logo" href="index.html">Maison Bordeaux</a>
+      <a class="reserve-link" href="reservation.html">Reserve</a>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+      </ul>
     </nav>
   </header>
 
-  <main>
-    <!-- Hero: background image + gradient, with a gold frame in the center -->
+  <main id="main">
     <section class="hero">
-      <div class="hero-frame">
-        <!-- Gold line-art cloche icon -->
-        <svg class="icon" width="90" height="60" viewBox="0 0 120 70" fill="none" stroke="#c9a45c" stroke-width="2">
-          <path d="M20 50 A40 40 0 0 1 100 50"/>
-          <path d="M34 44 A28 28 0 0 1 56 24"/>
-          <circle cx="60" cy="8" r="4"/>
-          <path d="M10 50 H110 M18 58 H102"/>
-        </svg>
-        <p class="label">FINE DINING · SEASONAL KITCHEN</p>
-        <h1>An Evening<br>to Remember</h1>
-        <div class="divider"></div>
-        <p class="hero-text">Seasonal dishes, rare wines, and candlelight.</p>
-        <a href="reservation.html" class="btn btn-gold">RESERVE A TABLE</a>
-        <a href="menu.html" class="btn btn-outline">VIEW THE MENU</a>
+      <video class="hero-video" src="videos/hero.mp4" poster="images/photos/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="hero-content">
+        <h1 class="rise">Pour slowly.<br>Stay late.</h1>
+        <a class="btn rise" href="reservation.html">Reserve a table</a>
+      </div>
+      <div class="container hero-bar">
+        <div class="clock-card">
+          <div>
+            <p id="clock-label"></p>
+            <p id="countdown" role="timer"></p>
+            <p id="clock-note"></p>
+          </div>
+          <svg class="clock" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="45" pathLength="12"/>
+            <line id="hour-hand" x1="50" y1="50" x2="50" y2="28" stroke-width="2"/>
+            <line id="minute-hand" x1="50" y1="50" x2="50" y2="16" stroke-width="1"/>
+          </svg>
+        </div>
+        <address>12 Example Street, Prishtina</address>
+        <button class="small-btn video-toggle" type="button">Pause video</button>
       </div>
     </section>
 
-    <!-- Signature dishes: 3 cards -->
-    <section class="dishes">
-      <p class="label">FROM OUR KITCHEN</p>
-      <h2>Signature dishes</h2>
-      <div class="divider"></div>
-
-      <div class="cards">
-        <article class="card">
-          <div class="card-img">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#c9a45c" stroke-width="2">
-              <circle cx="100" cy="60" r="42"/><circle cx="100" cy="60" r="30"/>
-              <path d="M40 25 V95 M34 25 V45 M46 25 V45 M34 45 H46"/>
-              <path d="M160 25 Q172 60 160 70 V95"/>
-            </svg>
-          </div>
-          <h3>Truffle Risotto</h3>
-          <p class="price">€24</p>
-        </article>
-
-        <article class="card">
-          <div class="card-img">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#c9a45c" stroke-width="2">
-              <path d="M45 85 A55 50 0 0 1 155 85"/>
-              <circle cx="100" cy="28" r="5"/>
-              <path d="M35 85 H165 M40 92 H160"/>
-            </svg>
-          </div>
-          <h3>Duck with Cherry</h3>
-          <p class="price">€31</p>
-        </article>
-
-        <article class="card">
-          <div class="card-img">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#c9a45c" stroke-width="2">
-              <circle cx="100" cy="60" r="42"/><circle cx="100" cy="60" r="30"/>
-              <circle cx="100" cy="60" r="10"/>
-            </svg>
-          </div>
-          <h3>Chocolate Tart</h3>
-          <p class="price">€12</p>
-        </article>
+    <section class="section container intro">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="reveal">
+        <h2>The sun goes down. The table fills up.</h2>
+        <div class="intro-text">
+          <p>Maison Bordeaux is one room, one long bar, and an open kitchen. We cook a short menu and change it with the season.</p>
+          <p>Come for a glass at the bar or stay for the whole evening. Nobody will bring the bill before you ask for it.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Our story: two columns -->
-    <section class="story">
-      <div class="story-left">
-        <!-- Gold line-art arched window -->
-        <svg viewBox="0 0 200 220" fill="none" stroke="#c9a45c" stroke-width="2">
-          <path d="M40 200 V85 A60 60 0 0 1 160 85 V200"/>
-          <path d="M52 200 V88 A48 48 0 0 1 148 88 V200"/>
-          <path d="M100 40 V200 M52 120 H148"/>
-          <path d="M10 200 H190"/>
-        </svg>
+    <section class="section evening">
+      <div class="container">
+        <h2 class="reveal">How an evening goes</h2>
+        <ol class="evening-list">
+          <li>
+            <div><h3>Aperitif</h3><time datetime="17:00">17:00</time></div>
+            <p>The doors open. The first spritz goes out with olives and warm bread.</p>
+          </li>
+          <li>
+            <div><h3>Fire</h3><time datetime="18:00">18:00</time></div>
+            <p>The grill is hot. You can see each flame from your table.</p>
+          </li>
+          <li>
+            <div><h3>Dinner</h3><time datetime="19:30">19:30</time></div>
+            <p>The kitchen is at full speed. Order for the table and share everything.</p>
+          </li>
+          <li>
+            <div><h3>Last glass</h3><time datetime="22:00">22:00</time></div>
+            <p>Lower lights, slower music, and one more drink at the bar.</p>
+          </li>
+        </ol>
       </div>
-      <div class="story-right">
-        <p class="label">OUR STORY</p>
-        <h2>A quiet room,<br>a generous table</h2>
-        <div class="divider"></div>
-        <p>A small dining room where each plate follows the season.</p>
-        <a href="about.html" class="btn btn-outline">ABOUT US</a>
+    </section>
+
+    <section class="bar">
+      <video class="bar-video" src="videos/wine.mp4" poster="images/photos/wine-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="container reveal">
+        <h2>The long bar</h2>
+        <ul>
+          <li>Wine by the glass</li>
+          <li>Classics, stirred by hand</li>
+          <li>Vinyl on Thursdays</li>
+          <li>Small plates until late</li>
+        </ul>
+        <a class="btn" href="menu.html#cocktails">See the cocktails</a>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="dishes-title reveal">
+        <h2 class="ember-text">From <span>the kitchen</span></h2>
+        <p>Three plates that stay on the menu all year, and one that changes every day.</p>
+      </div>
+      <div class="dish-grid">
+        <a class="dish" href="menu.html#mains">
+          <p class="dish-note">€22</p>
+          <img src="images/menu/steak-frites.webp" alt="Sliced steak with fries and herbs" width="800" height="600" loading="lazy">
+          <h3>Steak Frites</h3>
+        </a>
+        <a class="dish" href="menu.html#mains">
+          <p class="dish-note">€19</p>
+          <img src="images/menu/salmon.webp" alt="Glazed salmon on green vegetables" width="800" height="600" loading="lazy">
+          <h3>Glazed Salmon</h3>
+        </a>
+        <a class="dish" href="menu.html#desserts">
+          <p class="dish-note">€7</p>
+          <img src="images/menu/raspberry-cake.webp" alt="A slice of layered raspberry cake" width="800" height="600" loading="lazy">
+          <h3>Raspberry Cake</h3>
+        </a>
+        <a class="dish dish-day" href="menu.html">
+          <p id="day-label" class="dish-note">Plate of the day</p>
+          <img id="day-image" src="images/menu/roast-lamb.webp" alt="" width="800" height="600" loading="lazy">
+          <h3 id="day-name">Roast Lamb</h3>
+        </a>
+      </div>
+      <a class="btn" href="menu.html">See the full menu</a>
+    </section>
+
+    <section class="section cta">
+      <div class="container reveal">
+        <h2>Your table is waiting</h2>
+        <p>Choose a date and a time. It takes one minute.</p>
+        <a class="btn" href="reservation.html">Reserve a table</a>
       </div>
     </section>
   </main>
 
-  <!-- Footer with opening hours and the current year (filled by JS) -->
   <footer class="site-footer">
-    <p>TUESDAY – SUNDAY · 18:00 – 23:00 · 12 EXAMPLE STREET · HELLO@EXAMPLE.COM</p>
-    <p class="copy">© <span id="year"></span> Maison Bordeaux</p>
+    <div class="container footer-info">
+      <p id="open-status"></p>
+      <address>12 Example Street, Prishtina</address>
+      <p><a href="tel:+38344000000">+383 44 000 000</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+    <p class="wordmark ember-text" aria-hidden="true">Maison Bordeaux</p>
+    <p class="container footer-bottom">© <span id="year">2026</span> Maison Bordeaux. A student project by Group 16, University of Prishtina.</p>
   </footer>
 
-  <!-- Back to top button (jQuery) -->
-  <button id="back-to-top" aria-label="Back to top">↑</button>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
 
-  <!-- jQuery from CDN, then our own script -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
   <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
