@@ -132,6 +132,23 @@ function renderHours() {
     .join("");
 }
 
+// The name comes from the guest, so textContent keeps HTML in it from running.
+function createReservationRow(reservation) {
+  const row = document.createElement("tr");
+  const shortDate = parseInputDate(reservation.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+  [shortDate, reservation.time, reservation.guests, reservation.name].forEach((value) => {
+    row.insertCell().textContent = value;
+  });
+
+  return row;
+}
+
+function renderReservations() {
+  const reservations = loadReservations();
+  document.querySelector("#reservations-body").replaceChildren(...reservations.map(createReservationRow));
+}
+
 function updateTimeOptions() {
   const slots = validateDate() === "" ? getTimeSlots(date.value, new Date()) : [];
   const firstLabel = slots.length ? "Choose a time" : "Choose a date first";
@@ -195,6 +212,7 @@ form.addEventListener("submit", (event) => {
   setTimeout(() => {
     setSending(false);
     addReservation();
+    renderReservations();
     showConfirmation();
   }, 1000);
 });
@@ -203,3 +221,4 @@ const today = new Date();
 date.min = toInputDate(today);
 date.max = toInputDate(addDays(today, MAX_DAYS_AHEAD));
 renderHours();
+renderReservations();
