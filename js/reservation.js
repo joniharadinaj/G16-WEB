@@ -53,6 +53,17 @@ function saveReservations(reservations) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(reservations));
 }
 
+function addReservation() {
+  const reservation = {
+    id: Date.now(),
+    date: date.value,
+    time: time.value,
+    guests: Number(guests.value),
+    name: nameInput.value.trim(),
+  };
+  saveReservations([...loadReservations(), reservation]);
+}
+
 // Validation: each function returns an error message, or an empty string.
 
 function validateName() {
@@ -183,6 +194,7 @@ form.addEventListener("submit", (event) => {
   // The project has no server, so a timer simulates the request.
   setTimeout(() => {
     setSending(false);
+    addReservation();
     showConfirmation();
   }, 1000);
 });
