@@ -156,6 +156,34 @@
   color: var(--amber);
 }
 
+/* My reservations */
+
+.my-reservations h2 {
+  margin-bottom: 1rem;
+  outline: none;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.my-reservations table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.my-reservations th,
+.my-reservations td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.my-reservations th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
 @media (max-width: 860px) {
   .reservation-layout {
     grid-template-columns: 1fr;
@@ -165,5 +193,14 @@
 @media (max-width: 540px) {
   .reservation-form {
     grid-template-columns: 1fr;
+  }
+
+  .my-reservations table {
+    font-size: 0.9rem;
+  }
+
+  .my-reservations th,
+  .my-reservations td {
+    padding-right: 0.5rem;
   }
 }
