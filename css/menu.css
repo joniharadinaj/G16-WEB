@@ -1,0 +1,212 @@
+.menu-hero {
+  background-image: var(--tint), url("../images/photos/steak.webp");
+}
+
+/* Categories: large text with the number of items */
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+}
+
+.categories button {
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.2;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.categories button:hover,
+.categories button[aria-pressed="true"] {
+  color: var(--cream);
+}
+
+.categories button[aria-pressed="true"] span {
+  background: var(--ember);
+  background-clip: text;
+  color: transparent;
+}
+
+.categories sup {
+  margin-left: 0.25rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--amber);
+}
+
+.search {
+  width: min(420px, 100%);
+  margin: 3rem auto 0;
+}
+
+.search input {
+  width: 100%;
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  background: transparent;
+}
+
+.result-count {
+  margin-block: 1.5rem 2.5rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 1rem;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  animation: card-in 0.5s both;
+  transition: border-color 0.4s, background 0.4s;
+}
+
+.menu-card:hover {
+  border-color: var(--amber);
+  background: var(--panel);
+}
+
+.menu-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: brightness(0.8);
+  transition: filter 0.4s;
+}
+
+.menu-card:hover img {
+  filter: none;
+}
+
+.menu-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.menu-card p {
+  margin-block: 0.35rem 1rem;
+  color: var(--muted);
+}
+
+.menu-card .vegetarian {
+  color: var(--success);
+}
+
+.select-btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Wine list */
+
+.wines {
+  background: radial-gradient(circle at 15% 50%, rgb(150 60 12 / 45%), transparent 55%);
+}
+
+.wines-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+}
+
+.wines-layout h2 {
+  margin-bottom: 1rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.wines table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.wines th,
+.wines td {
+  padding: 1rem;
+}
+
+.wines thead th {
+  color: var(--amber);
+  font-weight: 400;
+}
+
+.wines tbody th {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.wines tbody tr:nth-child(odd) {
+  background: rgb(251 244 234 / 6%);
+}
+
+/* Bar with the selected items */
+
+.selection {
+  position: sticky;
+  bottom: 0;
+  z-index: 8;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.selection-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.selection p {
+  flex: 1 1 300px;
+}
+
+.selection strong {
+  margin-right: 0.5rem;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+/* The selection bar uses the bottom of the screen on this page */
+.back-to-top {
+  bottom: 6rem;
+}
+
+@media (max-width: 860px) {
+  .wines-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #selection-names {
+    display: none;
+  }
+
+  .back-to-top {
+    bottom: 9rem;
+  }
+}
