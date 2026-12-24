@@ -113,6 +113,20 @@
 
     <section class="section container my-reservations" aria-labelledby="my-reservations-title">
       <h2 id="my-reservations-title">My reservations</h2>
+      <div id="reservations-wrapper" class="table-scroll">
+        <table>
+          <caption class="visually-hidden">Your saved reservations, sorted by date</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Time</th>
+              <th scope="col">Guests</th>
+              <th scope="col">Name</th>
+            </tr>
+          </thead>
+          <tbody id="reservations-body"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
