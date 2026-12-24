@@ -151,6 +151,8 @@ function createReservationRow(reservation) {
 function renderReservations() {
   const reservations = loadReservations().sort((a, b) => getStartTime(a) - getStartTime(b));
   document.querySelector("#reservations-body").replaceChildren(...reservations.map(createReservationRow));
+  document.querySelector("#reservations-wrapper").hidden = reservations.length === 0;
+  document.querySelector("#no-reservations").hidden = reservations.length > 0;
 }
 
 function updateTimeOptions() {
