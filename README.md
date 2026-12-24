@@ -22,7 +22,3 @@ The site helps guests decide to visit and plan their evening. It lets them:
 | Gallery | Photos of the room, kitchen and bar |
 | About | The idea behind the restaurant |
 | Reservation | Booking form and opening hours |
-
-## Built With
-
-HTML, CSS, JavaScript, jQuery, React, Vite and React-Bootstrap
