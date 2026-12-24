@@ -1,0 +1,117 @@
+/* Changes the Bootstrap theme to the colors and fonts of the main project */
+
+:root,
+[data-bs-theme="dark"] {
+  --night: #0b0706;
+  --panel: #150d0a;
+  --cream: #fbf4ea;
+  --muted: #b8a79c;
+  --amber: #f2a24a;
+  --line: rgb(251 244 234 / 16%);
+  --ember: linear-gradient(100deg, #ffe6ae, #f08a2c 45%, #b5330f);
+  --display: "Italiana", Georgia, serif;
+
+  --bs-body-bg: var(--night);
+  --bs-body-color: var(--cream);
+  --bs-body-font-family: "Figtree", Arial, sans-serif;
+  --bs-border-radius: 0;
+  --bs-border-color: var(--line);
+}
+
+h1,
+h2,
+h3,
+.navbar-brand,
+.wordmark,
+.categories span {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+.ember-text {
+  background: var(--ember);
+  background-clip: text;
+  color: transparent;
+}
+
+.btn {
+  --bs-btn-border-radius: 0;
+}
+
+.site-navbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--night);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+.page-hero {
+  min-height: 480px;
+  background: linear-gradient(rgb(30 10 2 / 70%), rgb(60 22 4 / 35%) 45%, var(--night)),
+    url("/photos/steak.webp") center / cover;
+}
+
+.categories {
+  --bs-nav-link-color: var(--muted);
+  --bs-nav-link-hover-color: var(--cream);
+  --bs-nav-link-font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.categories .active span {
+  background: var(--ember);
+  background-clip: text;
+  color: transparent;
+}
+
+.categories sup {
+  margin-left: 0.25rem;
+  font-size: 1rem;
+  color: var(--amber);
+}
+
+.search {
+  max-width: 420px;
+}
+
+.card {
+  --bs-card-bg: transparent;
+  --bs-card-border-color: var(--line);
+  transition: border-color 0.4s;
+}
+
+.card:hover {
+  border-color: var(--amber);
+}
+
+.card-img-top {
+  height: auto;
+}
+
+.wines {
+  background: radial-gradient(circle at 15% 50%, rgb(150 60 12 / 45%), transparent 55%);
+}
+
+.wines .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--cream);
+}
+
+.wines thead th,
+.selection-bar strong {
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.selection-bar {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.wordmark {
+  font-size: 13vw;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
