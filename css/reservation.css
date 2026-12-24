@@ -1,0 +1,235 @@
+.reservation-hero {
+  background-image: var(--tint), url("../images/photos/dining-room.webp");
+}
+
+.reservation-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.reservation-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.5rem;
+}
+
+.reservation-form h2,
+.form-note,
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-note {
+  color: var(--muted);
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #7d6b61;
+  border-radius: 0;
+  background: var(--night);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* The browser puts its own arrow too close to the edge */
+.field select {
+  padding-right: 2.75rem;
+  background: var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fbf4ea' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 12px 8px;
+  appearance: none;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field :is(input, select, textarea):hover {
+  border-color: var(--cream);
+}
+
+.field :is(input, select, textarea):focus {
+  border-color: var(--amber);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(242 162 74 / 30%);
+}
+
+.field select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error,
+.field-hint {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+}
+
+/* Keeps the space, so the submit button does not move when an error goes away */
+.field-error {
+  min-height: 1.65em;
+}
+
+.field-error,
+.form-message {
+  color: var(--error);
+}
+
+.field-hint {
+  color: var(--muted);
+}
+
+.form-message {
+  margin-top: 1rem;
+}
+
+#submit-button {
+  width: 100%;
+  min-height: 60px;
+  background: var(--cream);
+  color: var(--night);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  transition: background 0.3s;
+}
+
+#submit-button:hover {
+  background: var(--amber);
+}
+
+#submit-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.confirmation {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--success);
+  background: var(--panel);
+  outline: none;
+}
+
+.confirmation p {
+  margin-block: 1rem 2rem;
+}
+
+/* Opening hours */
+
+.hours {
+  padding: 2rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, #7a330c, #2a1006 45%, var(--panel));
+}
+
+.hours h2 {
+  margin-bottom: 1rem;
+  font-size: 2.25rem;
+}
+
+.hours table {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.hours th,
+.hours td {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.hours td,
+.hours th:nth-child(2) {
+  text-align: right;
+}
+
+.hours .is-today {
+  color: var(--amber);
+}
+
+/* My reservations */
+
+.my-reservations h2 {
+  margin-bottom: 1rem;
+  outline: none;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.my-reservations table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.my-reservations th,
+.my-reservations td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.my-reservations th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.my-reservations td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.cancel-button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--error);
+  background: none;
+  color: var(--error);
+}
+
+.cancel-button:hover {
+  background: var(--error);
+  color: var(--night);
+}
+
+@media (max-width: 860px) {
+  .reservation-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .reservation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .my-reservations table {
+    font-size: 0.9rem;
+  }
+
+  .my-reservations th,
+  .my-reservations td {
+    padding-right: 0.5rem;
+  }
+
+  .cancel-button {
+    padding-inline: 0.5rem;
+  }
+}
