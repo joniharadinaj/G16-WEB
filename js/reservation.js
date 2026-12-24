@@ -1,6 +1,7 @@
 const MAX_DAYS_AHEAD = 60;
 const MAX_GUESTS = 10;
 const MAX_NOTE_LENGTH = 200;
+const STORAGE_KEY = "reservations";
 
 const form = document.querySelector("#reservation-form");
 const { name: nameInput, email, phone, guests, date, time, notes } = form.elements;
@@ -40,6 +41,16 @@ function getTimeSlots(dateValue, now) {
     slots.push(`${hour}:${minute}`);
   }
   return slots.filter((slot) => new Date(`${dateValue}T${slot}`) > now);
+}
+
+// Saved reservations
+
+function loadReservations() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? [];
+}
+
+function saveReservations(reservations) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(reservations));
 }
 
 // Validation: each function returns an error message, or an empty string.
