@@ -64,6 +64,10 @@ function addReservation() {
   saveReservations([...loadReservations(), reservation]);
 }
 
+function getStartTime(reservation) {
+  return new Date(`${reservation.date}T${reservation.time}`);
+}
+
 // Validation: each function returns an error message, or an empty string.
 
 function validateName() {
@@ -145,7 +149,7 @@ function createReservationRow(reservation) {
 }
 
 function renderReservations() {
-  const reservations = loadReservations();
+  const reservations = loadReservations().sort((a, b) => getStartTime(a) - getStartTime(b));
   document.querySelector("#reservations-body").replaceChildren(...reservations.map(createReservationRow));
 }
 
