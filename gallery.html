@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Maison Bordeaux</title>
+  <meta name="description" content="Photos of the dining room, the open kitchen, and the bar at Maison Bordeaux.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&amp;family=Italiana&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="logo" href="index.html">Maison Bordeaux</a>
+      <a class="reserve-link" href="reservation.html">Reserve</a>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero gallery-hero">
+      <div class="container">
+        <h1 class="rise">Gallery</h1>
+        <p class="rise">The room, the kitchen, and the bar. Select a photo to see it in full size.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 class="visually-hidden">Photos</h2>
+      <div class="filters" role="group" aria-label="Filter photos">
+        <button class="small-btn filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="small-btn filter-btn" type="button" data-filter="room" aria-pressed="false">The room</button>
+        <button class="small-btn filter-btn" type="button" data-filter="kitchen" aria-pressed="false">The kitchen</button>
+        <button class="small-btn filter-btn" type="button" data-filter="bar" aria-pressed="false">The bar</button>
+      </div>
+
+      <div class="gallery-grid">
+        <button class="photo" type="button" data-category="room"><img src="images/photos/bar.webp" alt="The long bar with warm hanging lights" loading="lazy"></button>
+        <button class="photo" type="button" data-category="kitchen"><img src="images/photos/chef.webp" alt="A chef adds the final touch to a plate" loading="lazy"></button>
+        <button class="photo" type="button" data-category="bar"><img src="images/photos/whisky.webp" alt="A whisky cocktail poured over ice" loading="lazy"></button>
+        <button class="photo" type="button" data-category="room"><img src="images/photos/dining-room.webp" alt="The dining room with dark walls and wooden tables" loading="lazy"></button>
+        <button class="photo" type="button" data-category="kitchen"><img src="images/photos/steak.webp" alt="Sliced steak with asparagus and carrots" loading="lazy"></button>
+        <button class="photo" type="button" data-category="bar"><img src="images/photos/rose.webp" alt="Rosé wine poured into a glass" loading="lazy"></button>
+        <button class="photo" type="button" data-category="kitchen"><img src="images/photos/flames.webp" alt="A cook works with high flames" loading="lazy"></button>
+        <button class="photo" type="button" data-category="room"><img src="images/photos/corner.webp" alt="A quiet corner with framed pictures" loading="lazy"></button>
+        <button class="photo" type="button" data-category="bar"><img src="images/photos/toast.webp" alt="Friends raise glasses of red wine" loading="lazy"></button>
+        <button class="photo" type="button" data-category="room"><img src="images/photos/table.webp" alt="A set table with a plated dish" loading="lazy"></button>
+        <button class="photo" type="button" data-category="kitchen"><img src="images/photos/cheese.webp" alt="Blue cheese with figs and walnuts" loading="lazy"></button>
+        <button class="photo" type="button" data-category="bar"><img src="images/photos/bar-shelves.webp" alt="Bottles on the shelves behind the bar" loading="lazy"></button>
+      </div>
+    </section>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+      <figure>
+        <img id="lightbox-image" src="images/photos/bar.webp" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <div class="lightbox-controls">
+        <button id="previous-photo" class="small-btn" type="button">Previous</button>
+        <button id="close-lightbox" class="small-btn" type="button">Close</button>
+        <button id="next-photo" class="small-btn" type="button">Next</button>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-info">
+      <p id="open-status"></p>
+      <address>12 Example Street, Prishtina</address>
+      <p><a href="tel:+38344000000">+383 44 000 000</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+    <p class="wordmark ember-text" aria-hidden="true">Maison Bordeaux</p>
+    <p class="container footer-bottom">© <span id="year">2026</span> Maison Bordeaux. A student project by Group 16, University of Prishtina.</p>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
