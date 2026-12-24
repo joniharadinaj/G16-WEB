@@ -1,13 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/about.css">
-
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Maison Bordeaux</title>
+  <meta name="description" content="Read the story of Maison Bordeaux, a bar and eatery with French habits and Kosovo produce.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&amp;family=Italiana&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-    
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="logo" href="index.html">Maison Bordeaux</a>
+      <a class="reserve-link" href="reservation.html">Reserve</a>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero about-hero">
+      <div class="container">
+        <h1 class="rise">Our story</h1>
+        <p class="rise">We wanted a place where dinner is the plan for the whole night.</p>
+      </div>
+    </section>
+
+    <section class="section container about-story">
+      <div class="reveal">
+        <h2 class="ember-text">French habits, Kosovo produce</h2>
+        <p>The name comes from the wine. The idea comes from the bistros of Bordeaux, where the menu is short and the bar is always full.</p>
+        <p>The rest is local. We buy vegetables, cheese, and meat from farms near Prishtina, and we pour wine from Rahovec next to wine from France.</p>
+      </div>
+      <img class="reveal" src="images/photos/chef.webp" alt="A chef adds the final touch to a plate" width="1200" height="1200" loading="lazy">
+    </section>
+
+    <section class="section values">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="container">
+        <h2 class="reveal">What we care about</h2>
+        <div class="values-grid">
+          <article class="reveal">
+            <h3>A short menu</h3>
+            <p>Fewer plates mean fresher food. When a season ends, its plates go too.</p>
+          </article>
+          <article class="reveal">
+            <h3>An open kitchen</h3>
+            <p>You can see every plate before it leaves the pass. Ask the cooks anything.</p>
+          </article>
+          <article class="reveal">
+            <h3>No hurry</h3>
+            <p>We do not set a time limit for tables. The evening ends when you are ready.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container faq-layout">
+      <div>
+        <h2>Good to know</h2>
+        <p>Do you have another question? Write to <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+      </div>
+      <div class="faq">
+        <h3><button type="button" aria-expanded="false" aria-controls="answer-1">Do I need a reservation?</button></h3>
+        <p id="answer-1">Not for the bar. For a table on Friday or Saturday, we recommend it.</p>
+        <h3><button type="button" aria-expanded="false" aria-controls="answer-2">Do you have vegetarian plates?</button></h3>
+        <p id="answer-2">Yes. The menu marks every vegetarian plate.</p>
+        <h3><button type="button" aria-expanded="false" aria-controls="answer-3">Are children welcome?</button></h3>
+        <p id="answer-3">Yes. We have high chairs, and the kitchen can make smaller portions.</p>
+        <h3><button type="button" aria-expanded="false" aria-controls="answer-4">Can I book the whole room?</button></h3>
+        <p id="answer-4">Yes, from Tuesday to Thursday. Call us two weeks before the date.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-info">
+      <p id="open-status"></p>
+      <address>12 Example Street, Prishtina</address>
+      <p><a href="tel:+38344000000">+383 44 000 000</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+    <p class="wordmark ember-text" aria-hidden="true">Maison Bordeaux</p>
+    <p class="container footer-bottom">© <span id="year">2026</span> Maison Bordeaux. A student project by Group 16, University of Prishtina.</p>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>
