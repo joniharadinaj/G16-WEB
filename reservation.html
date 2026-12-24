@@ -112,7 +112,7 @@
     </section>
 
     <section class="section container my-reservations" aria-labelledby="my-reservations-title">
-      <h2 id="my-reservations-title">My reservations</h2>
+      <h2 id="my-reservations-title" tabindex="-1">My reservations</h2>
       <p id="no-reservations">No reservations yet</p>
       <div id="reservations-wrapper" class="table-scroll" hidden>
         <table>
@@ -123,6 +123,7 @@
               <th scope="col">Time</th>
               <th scope="col">Guests</th>
               <th scope="col">Name</th>
+              <th scope="col"><span class="visually-hidden">Action</span></th>
             </tr>
           </thead>
           <tbody id="reservations-body"></tbody>

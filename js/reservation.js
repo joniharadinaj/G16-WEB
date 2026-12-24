@@ -64,6 +64,12 @@ function addReservation() {
   saveReservations([...loadReservations(), reservation]);
 }
 
+function cancelReservation(id) {
+  saveReservations(loadReservations().filter((reservation) => reservation.id !== id));
+  renderReservations();
+  document.querySelector("#my-reservations-title").focus();
+}
+
 function getStartTime(reservation) {
   return new Date(`${reservation.date}T${reservation.time}`);
 }
@@ -145,6 +151,13 @@ function createReservationRow(reservation) {
     row.insertCell().textContent = value;
   });
 
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.className = "cancel-button";
+  cancelButton.textContent = "Cancel";
+  cancelButton.setAttribute("aria-label", `Cancel the reservation on ${shortDate} at ${reservation.time}`);
+  cancelButton.addEventListener("click", () => cancelReservation(reservation.id));
+  row.insertCell().append(cancelButton);
   return row;
 }
 
