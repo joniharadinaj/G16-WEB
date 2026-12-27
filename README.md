@@ -8,13 +8,6 @@ The repository has 2 projects:
 - The main website, in the root folder, uses HTML, CSS, JavaScript, and jQuery.
 - The React project, in the `react` folder, rebuilds the menu page with React and React Bootstrap.
 
-## Run the main website
-
-1. Open a terminal in the root folder.
-2. Run `python3 -m http.server 5500`.
-3. Open http://localhost:5500 in a browser.
-
-You can also use the Live Server extension of Visual Studio Code.
 
 ## Run the React project
 
