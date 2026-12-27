@@ -9,15 +9,6 @@ The repository has 2 projects:
 - The React project, in the `react` folder, rebuilds the menu page with React and React Bootstrap.
 
 
-## Run the React project
-
-You need Node.js 20.19 or 22.12, or a later version.
-
-1. Run `cd react`.
-2. Run `npm install`.
-3. Run `npm run dev`.
-4. Open the address that the terminal shows.
-
 ## Pages
 
 | Page | File | Main functions |
